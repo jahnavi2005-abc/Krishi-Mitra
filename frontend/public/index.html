@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#1b4332" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0d2018" media="(prefers-color-scheme: dark)" />
+  <meta name="description" content="AI-powered agricultural assistant in Telugu and English. Crop selection, pest management, weather advice and more." />
+  <meta name="keywords" content="krishi mitra, farming, agriculture, telugu, crop, pest, fertilizer, AI" />
+  <meta name="author" content="Jahnavi Dasari" />
+
+  <!-- PWA -->
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="apple-touch-icon" href="/icon-192.svg" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Krishi Mitra" />
+  <meta name="mobile-web-app-capable" content="yes" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Krishi Mitra — AI Agricultural Assistant" />
+  <meta property="og:description" content="Smart farming advice in Telugu & English" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="/icon-512.svg" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tiro+Telugu&family=DM+Sans:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <title>Krishi Mitra - AI Agricultural Assistant</title>
+
+  <style>
+    /* Splash screen */
+    #splash {
+      position: fixed; inset: 0; background: #1b4332;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      z-index: 9999; transition: opacity 0.5s;
+    }
+    #splash.hidden { opacity: 0; pointer-events: none; }
+    #splash-icon { font-size: 72px; animation: splashPulse 1s ease-in-out infinite; }
+    #splash-title { font-family: 'Space Grotesk', sans-serif; color: #fff; font-size: 28px; font-weight: 800; margin-top: 16px; }
+    #splash-sub { color: #95d5b2; font-size: 14px; margin-top: 8px; }
+    @keyframes splashPulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.1)} }
+  </style>
+</head>
+<body>
+  <!-- Splash screen -->
+  <div id="splash">
+    <div id="splash-icon">🌱</div>
+    <div id="splash-title">Krishi Mitra</div>
+    <div id="splash-sub">AI Agricultural Assistant</div>
+  </div>
+
+  <noscript>You need to enable JavaScript to run this app.</noscript>
+  <div id="root"></div>
+
+  <script>
+    // Hide splash after app loads
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        const splash = document.getElementById('splash');
+        if (splash) { splash.classList.add('hidden'); setTimeout(() => splash.remove(), 500); }
+      }, 1200);
+    });
+
+    // Register service worker
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js')
+          .then(reg => console.log('SW registered:', reg.scope))
+          .catch(err => console.log('SW failed:', err));
+      });
+    }
+  </script>
+</body>
+</html>

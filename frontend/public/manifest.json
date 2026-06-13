@@ -1,0 +1,21 @@
+{
+  "short_name": "Krishi Mitra",
+  "name": "Krishi Mitra - AI Agricultural Assistant",
+  "description": "AI-powered farming assistant in Telugu and English",
+  "icons": [
+    { "src": "icon-192.png", "type": "image/png", "sizes": "192x192", "purpose": "any maskable" },
+    { "src": "icon-512.png", "type": "image/png", "sizes": "512x512", "purpose": "any maskable" }
+  ],
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "theme_color": "#1b4332",
+  "background_color": "#f0fdf4",
+  "categories": ["agriculture", "productivity", "utilities"],
+  "lang": "en",
+  "scope": "/",
+  "shortcuts": [
+    { "name": "Chat", "url": "/", "description": "Start farming chat" },
+    { "name": "Crop Guide", "url": "/?tab=crops", "description": "Browse crops" }
+  ]
+}

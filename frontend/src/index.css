@@ -1,0 +1,83 @@
+:root {
+  --green-deep: #1b4332;
+  --green-mid: #2d6a4f;
+  --green-bright: #40916c;
+  --green-light: #74c69d;
+  --green-pale: #d8f3dc;
+  --earth: #8b5e3c;
+  --earth-light: #c9a16a;
+  --gold: #f4a261;
+  --cream: #fefae0;
+  --white: #ffffff;
+  --text-dark: #1a1a2e;
+  --text-mid: #3d405b;
+  --text-soft: #6b7280;
+  --border: #e2e8f0;
+  --shadow: 0 4px 24px rgba(27,67,50,0.10);
+  --shadow-lg: 0 8px 40px rgba(27,67,50,0.16);
+  --radius: 16px;
+  --radius-sm: 10px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  height: 100%;
+  font-family: 'DM Sans', system-ui, sans-serif;
+  background: var(--cream);
+  color: var(--text-dark);
+  -webkit-font-smoothing: antialiased;
+}
+
+#root { height: 100%; }
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--green-light); border-radius: 3px; }
+
+button { cursor: pointer; font-family: inherit; }
+input, textarea { font-family: inherit; }
+
+.telugu { font-family: 'Tiro Telugu', serif; }
+
+/* ── Dark Mode ─────────────────────────────────────── */
+[data-theme="dark"] {
+  color-scheme: dark;
+}
+[data-theme="dark"] body {
+  background: #0d1b14;
+  color: #e8f5e9;
+}
+[data-theme="dark"] input,
+[data-theme="dark"] textarea,
+[data-theme="dark"] select {
+  background: #1a3528 !important;
+  color: #e8f5e9 !important;
+  border-color: #2d4a3e !important;
+}
+[data-theme="dark"] button {
+  color: inherit;
+}
+
+/* ── PWA & Animations ──────────────────────────────── */
+@keyframes slideUpFade {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(40px) scale(0.96); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ── Scrollbar dark ────────────────────────────────── */
+[data-theme="dark"] ::-webkit-scrollbar-track { background: #0d1b14; }
+[data-theme="dark"] ::-webkit-scrollbar-thumb { background: #2d4a3e; }
+
+/* ── PWA standalone mode ───────────────────────────── */
+@media (display-mode: standalone) {
+  body { padding-top: env(safe-area-inset-top); }
+}
